@@ -22,6 +22,7 @@ type EthHeight = u64;
 
 #[derive(Clone, Debug)]
 /// Type for tracking block height ranges.
+#[allow(dead_code)]
 struct Heights<T>(RangeInclusive<T>);
 
 #[derive(Clone, Debug)]

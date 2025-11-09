@@ -126,7 +126,7 @@ where
 {
     type Error = StorageError;
 
-    fn get(&self, key: &M::Key) -> StorageResult<Option<Cow<M::OwnedValue>>> {
+    fn get(&self, key: &M::Key) -> StorageResult<Option<Cow<'_, M::OwnedValue>>> {
         self.on_chain.get(key)
     }
 
@@ -159,7 +159,7 @@ impl DatabaseContracts for ReadView {
         contract: ContractId,
         start_asset: Option<AssetId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<ContractBalance>> {
+    ) -> BoxedIter<'_, StorageResult<ContractBalance>> {
         self.on_chain
             .contract_balances(contract, start_asset, direction)
     }
@@ -217,7 +217,7 @@ impl OffChainDatabase for ReadView {
         owner: Address,
         start: Option<TxPointer>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<(TxPointer, TxId)>> {
+    ) -> BoxedIter<'_, StorageResult<(TxPointer, TxId)>> {
         self.off_chain
             .owned_transactions_ids(owner, start, direction)
     }

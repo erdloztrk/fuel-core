@@ -45,7 +45,7 @@ pub trait BlockQueryData: Send + Sync + SimpleBlockData {
         &self,
         height: Option<BlockHeight>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<CompressedBlock>>;
+    ) -> BoxedIter<'_, StorageResult<CompressedBlock>>;
 
     fn consensus(&self, id: &BlockHeight) -> StorageResult<Consensus>;
 }
@@ -63,7 +63,7 @@ impl<D: OnChainDatabase + ?Sized> BlockQueryData for D {
         &self,
         height: Option<BlockHeight>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<CompressedBlock>> {
+    ) -> BoxedIter<'_, StorageResult<CompressedBlock>> {
         self.blocks(height, direction)
     }
 

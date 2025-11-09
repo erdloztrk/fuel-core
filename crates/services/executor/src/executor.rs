@@ -1680,6 +1680,7 @@ where
 trait Fee {
     fn max_fee(&self) -> Word;
 
+    #[allow(dead_code)]
     fn min_fee(&self) -> Word;
 }
 

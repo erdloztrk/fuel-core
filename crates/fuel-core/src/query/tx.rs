@@ -62,7 +62,7 @@ pub trait TransactionQueryData: Send + Sync + SimpleTransactionData {
         owner: Address,
         start: Option<TxPointer>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<(TxPointer, Transaction)>>;
+    ) -> BoxedIter<'_, StorageResult<(TxPointer, Transaction)>>;
 }
 
 impl<D> TransactionQueryData for D
@@ -78,7 +78,7 @@ where
         owner: Address,
         start: Option<TxPointer>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<(TxPointer, Transaction)>> {
+    ) -> BoxedIter<'_, StorageResult<(TxPointer, Transaction)>> {
         self.owned_transactions_ids(owner, start, direction)
             .map(|result| {
                 result.and_then(|(tx_pointer, tx_id)| {

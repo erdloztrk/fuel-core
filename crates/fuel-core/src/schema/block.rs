@@ -273,7 +273,7 @@ fn blocks_query<T>(
     query: &ReadView,
     height: Option<BlockHeight>,
     direction: IterDirection,
-) -> BoxedIter<StorageResult<(U32, T)>>
+) -> BoxedIter<'_, StorageResult<(U32, T)>>
 where
     T: async_graphql::OutputType,
     T: From<CompressedBlock>,

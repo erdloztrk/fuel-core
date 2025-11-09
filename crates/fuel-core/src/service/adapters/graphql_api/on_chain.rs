@@ -79,7 +79,7 @@ impl DatabaseContracts for Database {
         contract: ContractId,
         start_asset: Option<AssetId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<ContractBalance>> {
+    ) -> BoxedIter<'_, StorageResult<ContractBalance>> {
         self.contract_balances(contract, start_asset, Some(direction))
             .map(move |result| {
                 result

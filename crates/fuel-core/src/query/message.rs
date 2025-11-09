@@ -63,20 +63,20 @@ pub trait MessageQueryData: Send + Sync {
         owner: &Address,
         start_message_id: Option<Nonce>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Nonce>>;
+    ) -> BoxedIter<'_, StorageResult<Nonce>>;
 
     fn owned_messages(
         &self,
         owner: &Address,
         start_message_id: Option<Nonce>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Message>>;
+    ) -> BoxedIter<'_, StorageResult<Message>>;
 
     fn all_messages(
         &self,
         start_message_id: Option<Nonce>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Message>>;
+    ) -> BoxedIter<'_, StorageResult<Message>>;
 }
 
 impl<D: OnChainDatabase + OffChainDatabase + ?Sized> MessageQueryData for D {
@@ -92,7 +92,7 @@ impl<D: OnChainDatabase + OffChainDatabase + ?Sized> MessageQueryData for D {
         owner: &Address,
         start_message_id: Option<Nonce>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Nonce>> {
+    ) -> BoxedIter<'_, StorageResult<Nonce>> {
         self.owned_message_ids(owner, start_message_id, direction)
     }
 
@@ -101,7 +101,7 @@ impl<D: OnChainDatabase + OffChainDatabase + ?Sized> MessageQueryData for D {
         owner: &Address,
         start_message_id: Option<Nonce>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Message>> {
+    ) -> BoxedIter<'_, StorageResult<Message>> {
         self.owned_message_ids(owner, start_message_id, direction)
             .map(|result| result.and_then(|id| self.message(&id)))
             .into_boxed()
@@ -111,7 +111,7 @@ impl<D: OnChainDatabase + OffChainDatabase + ?Sized> MessageQueryData for D {
         &self,
         start_message_id: Option<Nonce>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Message>> {
+    ) -> BoxedIter<'_, StorageResult<Message>> {
         self.all_messages(start_message_id, direction)
     }
 }

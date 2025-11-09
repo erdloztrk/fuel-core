@@ -219,7 +219,7 @@ where
         prefix: Option<&[u8]>,
         start: Option<&[u8]>,
         direction: IterDirection,
-    ) -> BoxedIter<KVItem> {
+    ) -> BoxedIter<'_, KVItem> {
         // iterate over inmemory + db while also filtering deleted entries
         self.view_layer
                 // iter_all returns items in sorted order
