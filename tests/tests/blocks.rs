@@ -335,6 +335,7 @@ mod full_block {
     }
 
     #[derive(cynic::QueryFragment, Debug)]
+    #[allow(dead_code)]
     #[cynic(
         schema_path = "../crates/client/assets/schema.sdl",
         graphql_type = "Block"

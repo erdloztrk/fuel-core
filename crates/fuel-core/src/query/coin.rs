@@ -27,14 +27,14 @@ pub trait CoinQueryData: Send + Sync {
         owner: &Address,
         start_coin: Option<UtxoId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<UtxoId>>;
+    ) -> BoxedIter<'_, StorageResult<UtxoId>>;
 
     fn owned_coins(
         &self,
         owner: &Address,
         start_coin: Option<UtxoId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Coin>>;
+    ) -> BoxedIter<'_, StorageResult<Coin>>;
 }
 
 impl<D: OnChainDatabase + OffChainDatabase + ?Sized> CoinQueryData for D {
@@ -53,7 +53,7 @@ impl<D: OnChainDatabase + OffChainDatabase + ?Sized> CoinQueryData for D {
         owner: &Address,
         start_coin: Option<UtxoId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<UtxoId>> {
+    ) -> BoxedIter<'_, StorageResult<UtxoId>> {
         self.owned_coins_ids(owner, start_coin, direction)
     }
 
@@ -62,7 +62,7 @@ impl<D: OnChainDatabase + OffChainDatabase + ?Sized> CoinQueryData for D {
         owner: &Address,
         start_coin: Option<UtxoId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<Coin>> {
+    ) -> BoxedIter<'_, StorageResult<Coin>> {
         self.owned_coins_ids(owner, start_coin, direction)
             .map(|res| res.and_then(|id| self.coin(id)))
             .into_boxed()

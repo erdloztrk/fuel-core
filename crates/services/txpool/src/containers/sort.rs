@@ -52,5 +52,6 @@ pub trait SortableKey: Ord {
 
     fn value(&self) -> &Self::Value;
 
+    #[allow(dead_code)]
     fn tx_id(&self) -> &TxId;
 }

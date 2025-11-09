@@ -98,6 +98,7 @@ pub trait SendStatus {
     fn is_closed(&self) -> bool;
 
     /// Check if the receiver is full.
+    #[allow(dead_code)]
     fn is_full(&self) -> bool;
 }
 
@@ -116,6 +117,7 @@ trait Permits {
     fn try_acquire(self: Arc<Self>) -> Option<Permit>;
 
     /// Wait for a permit to be available.
+    #[allow(dead_code)]
     fn acquire(self: Arc<Self>) -> Pin<Box<dyn Future<Output = Permit> + Send + Sync>>;
 }
 

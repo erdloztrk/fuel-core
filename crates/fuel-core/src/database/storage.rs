@@ -114,7 +114,7 @@ where
 {
     type Error = StorageError;
 
-    fn get(&self, key: &M::Key) -> StorageResult<Option<Cow<M::OwnedValue>>> {
+    fn get(&self, key: &M::Key) -> StorageResult<Option<Cow<'_, M::OwnedValue>>> {
         self.data.storage::<M>().get(key)
     }
 

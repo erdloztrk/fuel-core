@@ -40,7 +40,7 @@ pub trait ContractQueryData: Send + Sync {
         contract_id: ContractId,
         start_asset: Option<AssetId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<ContractBalance>>;
+    ) -> BoxedIter<'_, StorageResult<ContractBalance>>;
 }
 
 impl<D: OnChainDatabase + ?Sized> ContractQueryData for D {
@@ -96,7 +96,7 @@ impl<D: OnChainDatabase + ?Sized> ContractQueryData for D {
         contract_id: ContractId,
         start_asset: Option<AssetId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<ContractBalance>> {
+    ) -> BoxedIter<'_, StorageResult<ContractBalance>> {
         self.contract_balances(contract_id, start_asset, direction)
     }
 }

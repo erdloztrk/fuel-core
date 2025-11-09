@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kişisel Kontrol Paneli</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-color: #0d0f1a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --border-color: rgba(255, 255, 255, 0.12);
+      --accent: #7c5cff;
+      --accent-muted: rgba(124, 92, 255, 0.15);
+      --text-primary: #f2f4ff;
+      --text-secondary: rgba(242, 244, 255, 0.7);
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.2), transparent 55%),
+        radial-gradient(circle at 80% 0%, rgba(255, 114, 178, 0.18), transparent 50%),
+        var(--bg-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.5rem 2rem;
+      gap: 2rem;
+    }
+
+    header,
+    main,
+    footer {
+      width: min(1080px, 100%);
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    main {
+      flex: 1;
+      width: min(1080px, 100%);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 0 auto;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.75rem;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 2vw, 2.4rem);
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .profile-card {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(200px, 260px) 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .profile-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(124, 92, 255, 0.5), rgba(18, 194, 233, 0.3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .profile-name {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+    }
+
+    .profile-details {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--text-secondary);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    button {
+      font: inherit;
+    }
+
+    input,
+    textarea {
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-muted);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #63a4ff);
+      color: #fff;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 25px rgba(124, 92, 255, 0.25);
+    }
+
+    .status-pill {
+      align-self: flex-start;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .status-pill.ready {
+      background: rgba(99, 218, 136, 0.15);
+      color: #7bffba;
+      border-color: rgba(99, 218, 136, 0.45);
+    }
+
+    .status-pill.loading {
+      background: rgba(255, 193, 70, 0.16);
+      color: #ffd47a;
+      border-color: rgba(255, 193, 70, 0.4);
+    }
+
+    .status-pill.error {
+      background: rgba(255, 90, 120, 0.14);
+      color: #ff99ae;
+      border-color: rgba(255, 90, 120, 0.4);
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .weather-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .weather-card strong {
+      font-size: 1.1rem;
+    }
+
+    .error-text {
+      color: #ff99ae;
+      font-size: 0.95rem;
+    }
+
+    .helper-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 2rem 1rem 1.5rem;
+        gap: 1.5rem;
+      }
+
+      .profile-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .profile-info {
+        align-items: center;
+      }
+
+      .status-pill {
+        align-self: center;
+      }
+
+      footer {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kişisel Kontrol Paneli</h1>
+    <p class="helper-text">
+      Profil bilgilerinizi düzenleyin ve bulunduğunuz konumdaki hava durumu verilerini tek sayfada
+      görüntüleyin.
+    </p>
+  </header>
+
+  <main>
+    <section class="profile-card">
+      <div class="profile-left">
+        <div id="profileAvatar" class="avatar" aria-label="Kullanıcı avatarı">🙂</div>
+        <div class="profile-info">
+          <div id="profileName" class="profile-name">Misafir Kullanıcı</div>
+          <div class="profile-details">
+            <span id="profileEmailTag" class="tag">henüz e-posta yok</span>
+          </div>
+          <p id="profileBio" class="helper-text">Kendinizi tanıtmak için aşağıdaki formu doldurun.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Bilgilerinizi Güncelleyin</h2>
+        <p class="helper-text">Formu kaydettiğinizde verileriniz tarayıcınızın localStorage alanına kaydedilir.</p>
+        <form id="profileForm">
+          <label>
+            Ad Soyad
+            <input id="inputName" name="name" type="text" placeholder="Örn. Zeynep Yıldız" autocomplete="name" />
+          </label>
+          <label>
+            E-posta
+            <input id="inputEmail" name="email" type="email" placeholder="Ornek@eposta.com" autocomplete="email" />
+          </label>
+          <label>
+            Avatar Görseli (URL)
+            <input id="inputAvatar" name="avatar" type="url" placeholder="https://..." />
+            <span class="helper-text">Yerel dosya yerine, güvenli bir görsel bağlantısı kullanın.</span>
+          </label>
+          <label>
+            Hakkınızda
+            <textarea id="inputBio" name="bio" rows="3" placeholder="Kendinizi birkaç cümleyle anlatın."></textarea>
+          </label>
+          <button type="submit">Bilgileri Kaydet</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="locationSection">
+      <header>
+        <h2>Konum &amp; Hava Durumu</h2>
+        <p class="helper-text">Konum izni verildikten sonra bulunduğunuz yerin hava durumu bilgilerini görebilirsiniz.</p>
+      </header>
+      <span id="locationStatus" class="status-pill">İzin bekleniyor</span>
+      <button id="requestLocationBtn" type="button">Konum İzni İste</button>
+      <div id="locationResult" class="helper-text"></div>
+      <div id="weatherError" class="error-text" role="alert" aria-live="polite"></div>
+      <div id="weatherContainer" class="weather-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Verileriniz yalnızca bu tarayıcıda saklanır ve üçüncü taraflarla paylaşılmaz.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const profileForm = document.getElementById("profileForm");
+      const profileName = document.getElementById("profileName");
+      const profileEmailTag = document.getElementById("profileEmailTag");
+      const profileBio = document.getElementById("profileBio");
+      const profileAvatar = document.getElementById("profileAvatar");
+      const inputName = document.getElementById("inputName");
+      const inputEmail = document.getElementById("inputEmail");
+      const inputAvatar = document.getElementById("inputAvatar");
+      const inputBio = document.getElementById("inputBio");
+      const locationStatus = document.getElementById("locationStatus");
+      const requestLocationBtn = document.getElementById("requestLocationBtn");
+      const locationResult = document.getElementById("locationResult");
+      const weatherContainer = document.getElementById("weatherContainer");
+      const weatherError = document.getElementById("weatherError");
+      const STORAGE_KEY = "dashboardProfile";
+      const OPENWEATHER_API_KEY = "3f59d869dcf50e45e9f35d834310cc19";
+      const defaultLocationButtonText = requestLocationBtn.textContent;
+
+      const defaultProfile = {
+        name: "Misafir Kullanıcı",
+        email: "",
+        avatar: "",
+        bio: "Kendinizi tanıtmak için aşağıdaki formu doldurun."
+      };
+
+      function updateAvatar(avatarUrl, name) {
+        profileAvatar.innerHTML = "";
+        if (avatarUrl) {
+          const img = document.createElement("img");
+          img.src = avatarUrl;
+          img.alt = `${name || "Kullanıcı"} avatarı`;
+          img.addEventListener("error", () => {
+            profileAvatar.textContent = name ? name.trim().charAt(0).toUpperCase() : "🙂";
+          }, { once: true });
+          profileAvatar.appendChild(img);
+        } else {
+          const fallback = name ? name.trim().charAt(0).toUpperCase() : "🙂";
+          profileAvatar.textContent = fallback || "🙂";
+        }
+      }
+
+      function syncProfileToUI(profile) {
+        profileName.textContent = profile.name || defaultProfile.name;
+        if (profile.email) {
+          profileEmailTag.textContent = profile.email;
+        } else {
+          profileEmailTag.textContent = "henüz e-posta yok";
+        }
+        profileBio.textContent = profile.bio || defaultProfile.bio;
+        updateAvatar(profile.avatar, profile.name);
+      }
+
+      function loadProfile() {
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          if (!saved) {
+            syncProfileToUI(defaultProfile);
+            return { ...defaultProfile };
+          }
+          const parsed = JSON.parse(saved);
+          const profile = { ...defaultProfile, ...parsed };
+          syncProfileToUI(profile);
+          inputName.value = profile.name !== defaultProfile.name ? profile.name : "";
+          inputEmail.value = profile.email || "";
+          inputAvatar.value = profile.avatar || "";
+          inputBio.value = profile.bio !== defaultProfile.bio ? profile.bio : "";
+          return profile;
+        } catch (error) {
+          console.error("Profil verileri yüklenirken hata oluştu", error);
+          syncProfileToUI(defaultProfile);
+          return { ...defaultProfile };
+        }
+      }
+
+      function saveProfile(profile) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        } catch (error) {
+          console.error("Profil verileri kaydedilemedi", error);
+        }
+      }
+
+      const currentProfile = loadProfile();
+
+      profileForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(profileForm);
+        const profile = {
+          name: (formData.get("name") || "").trim() || defaultProfile.name,
+          email: (formData.get("email") || "").trim(),
+          avatar: (formData.get("avatar") || "").trim(),
+          bio: (formData.get("bio") || "").trim() || defaultProfile.bio
+        };
+        syncProfileToUI(profile);
+        saveProfile(profile);
+      });
+
+      const geoSupported = "geolocation" in navigator;
+      if (!geoSupported) {
+        setStatus("error", "Tarayıcınız konum bilgisini desteklemiyor.");
+        requestLocationBtn.disabled = true;
+        requestLocationBtn.textContent = "Konum Desteklenmiyor";
+      }
+
+      function setStatus(status, message) {
+        locationStatus.classList.remove("ready", "error", "loading");
+        if (status) {
+          locationStatus.classList.add(status);
+        }
+        locationStatus.textContent = message;
+      }
+
+      function renderWeather(data) {
+        weatherContainer.innerHTML = "";
+        if (!data) return;
+
+        const info = [
+          { label: "Konum", value: `${data.name}, ${data.sys?.country || ""}`.trim() },
+          { label: "Sıcaklık", value: `${Math.round(data.main?.temp)}°C` },
+          { label: "Hissedilen", value: `${Math.round(data.main?.feels_like)}°C` },
+          { label: "Nem", value: `${data.main?.humidity}%` },
+          { label: "Rüzgar", value: `${data.wind?.speed} m/s` },
+          { label: "Açıklama", value: data.weather?.[0]?.description }
+        ];
+
+        info.forEach((item) => {
+          if (!item.value && item.value !== 0) return;
+          const card = document.createElement("div");
+          card.className = "weather-card";
+          const label = document.createElement("span");
+          label.className = "helper-text";
+          label.textContent = item.label;
+          const value = document.createElement("strong");
+          value.textContent = item.value;
+          card.append(label, value);
+          weatherContainer.appendChild(card);
+        });
+      }
+
+      async function fetchWeather(lat, lon) {
+        const endpoint = new URL("https://api.openweathermap.org/data/2.5/weather");
+        endpoint.searchParams.set("lat", lat);
+        endpoint.searchParams.set("lon", lon);
+        endpoint.searchParams.set("appid", OPENWEATHER_API_KEY);
+        endpoint.searchParams.set("units", "metric");
+        endpoint.searchParams.set("lang", "tr");
+
+        try {
+          const response = await fetch(endpoint);
+          if (!response.ok) {
+            throw new Error(`API yanıtı başarısız: ${response.status}`);
+          }
+          const data = await response.json();
+          weatherError.textContent = "";
+          renderWeather(data);
+        } catch (error) {
+          console.error("Hava durumu alınamadı", error);
+          weatherError.textContent = "Hava durumu bilgisi alınırken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.";
+          weatherContainer.innerHTML = "";
+        }
+      }
+
+      function handlePositionSuccess(position) {
+        const { latitude, longitude } = position.coords;
+        requestLocationBtn.disabled = false;
+        requestLocationBtn.textContent = "Konumu Yenile";
+        setStatus("ready", "Konum başarıyla alındı");
+        locationResult.textContent = `Enlem: ${latitude.toFixed(4)}, Boylam: ${longitude.toFixed(4)}`;
+        fetchWeather(latitude, longitude);
+      }
+
+      function handlePositionError(error) {
+        console.warn("Konum alınamadı", error);
+        requestLocationBtn.disabled = false;
+        requestLocationBtn.textContent = defaultLocationButtonText;
+        locationResult.textContent = "";
+        if (error.code === error.PERMISSION_DENIED) {
+          setStatus("error", "Konum izni reddedildi");
+          weatherError.textContent = "Konum izni olmadan hava durumu bilgisi getirilemez.";
+        } else if (error.code === error.POSITION_UNAVAILABLE) {
+          setStatus("error", "Konum bilgisi kullanılamıyor");
+        } else if (error.code === error.TIMEOUT) {
+          setStatus("error", "Konum isteği zaman aşımına uğradı");
+        } else {
+          setStatus("error", "Konum isteği başarısız");
+        }
+      }
+
+      requestLocationBtn.addEventListener("click", () => {
+        weatherError.textContent = "";
+        weatherContainer.innerHTML = "";
+
+        if (!geoSupported) {
+          return;
+        }
+        setStatus("loading", "Konum bilgisi alınıyor...");
+        requestLocationBtn.disabled = true;
+        requestLocationBtn.textContent = "Konum Alınıyor...";
+        locationResult.textContent = "";
+        navigator.geolocation.getCurrentPosition(handlePositionSuccess, handlePositionError, {
+          enableHighAccuracy: false,
+          timeout: 10000,
+          maximumAge: 300000
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

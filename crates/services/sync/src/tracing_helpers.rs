@@ -4,6 +4,7 @@ pub trait TraceErr {
     fn trace_err(self, msg: &str) -> Self;
 }
 
+#[allow(dead_code)]
 pub trait TraceNone: Sized {
     fn trace_none<F>(self, f: F) -> Self
     where

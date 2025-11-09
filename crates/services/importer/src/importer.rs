@@ -141,7 +141,7 @@ impl<D, E, V> Importer<D, E, V> {
         self.broadcast.subscribe()
     }
 
-    pub(crate) fn lock(&self) -> Result<tokio::sync::SemaphorePermit, Error> {
+    pub(crate) fn lock(&self) -> Result<tokio::sync::SemaphorePermit<'_>, Error> {
         let guard = self.guard.try_acquire();
         match guard {
             Ok(permit) => Ok(permit),
@@ -464,6 +464,7 @@ where
     }
 }
 
+#[allow(dead_code)]
 trait ShouldBeUnique {
     fn should_be_unique(&self, height: &BlockHeight) -> Result<(), Error>;
 }

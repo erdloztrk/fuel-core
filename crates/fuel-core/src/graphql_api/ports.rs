@@ -82,7 +82,7 @@ pub trait OffChainDatabase: Send + Sync {
         owner: Address,
         start: Option<TxPointer>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<(TxPointer, TxId)>>;
+    ) -> BoxedIter<'_, StorageResult<(TxPointer, TxId)>>;
 }
 
 /// The on chain database port expected by GraphQL API service.
@@ -137,7 +137,7 @@ pub trait DatabaseContracts:
         contract: ContractId,
         start_asset: Option<AssetId>,
         direction: IterDirection,
-    ) -> BoxedIter<StorageResult<ContractBalance>>;
+    ) -> BoxedIter<'_, StorageResult<ContractBalance>>;
 }
 
 /// Trait that specifies all the getters required for chain metadata.

@@ -80,7 +80,10 @@ where
 {
     type Error = StorageError;
 
-    fn get(&self, key: &M::Key) -> Result<Option<Cow<M::OwnedValue>>, Self::Error> {
+    fn get(
+        &self,
+        key: &M::Key,
+    ) -> Result<Option<Cow<'_, M::OwnedValue>>, Self::Error> {
         <M as TableWithBlueprint>::Blueprint::get(&self.storage, key, M::column())
             .map(|value| value.map(Cow::Owned))
     }

@@ -197,7 +197,7 @@ where
         Ok(rocks_db)
     }
 
-    fn cf(&self, column: Description::Column) -> Arc<BoundColumnFamily> {
+    fn cf(&self, column: Description::Column) -> Arc<BoundColumnFamily<'_>> {
         self.db
             .cf_handle(&Self::col_name(column))
             .expect("invalid column state")
@@ -399,7 +399,7 @@ where
         prefix: Option<&[u8]>,
         start: Option<&[u8]>,
         direction: IterDirection,
-    ) -> BoxedIter<KVItem> {
+    ) -> BoxedIter<'_, KVItem> {
         match (prefix, start) {
             (None, None) => {
                 let iter_mode =

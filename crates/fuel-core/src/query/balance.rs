@@ -40,7 +40,7 @@ pub trait BalanceQueryData: Send + Sync {
         owner: Address,
         direction: IterDirection,
         base_asset_id: AssetId,
-    ) -> BoxedIter<StorageResult<AddressBalance>>;
+    ) -> BoxedIter<'_, StorageResult<AddressBalance>>;
 }
 
 impl BalanceQueryData for ReadView {
@@ -80,7 +80,7 @@ impl BalanceQueryData for ReadView {
         owner: Address,
         direction: IterDirection,
         base_asset_id: AssetId,
-    ) -> BoxedIter<StorageResult<AddressBalance>> {
+    ) -> BoxedIter<'_, StorageResult<AddressBalance>> {
         let mut amounts_per_asset = HashMap::new();
         let mut errors = vec![];
 

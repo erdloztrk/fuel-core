@@ -59,5 +59,5 @@ pub trait IteratorableStore: KeyValueStore {
         prefix: Option<&[u8]>,
         start: Option<&[u8]>,
         direction: IterDirection,
-    ) -> BoxedIter<KVItem>;
+    ) -> BoxedIter<'_, KVItem>;
 }

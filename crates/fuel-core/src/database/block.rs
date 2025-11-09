@@ -53,7 +53,7 @@ impl StorageInspect<FuelBlocks> for Database {
     fn get(
         &self,
         key: &<FuelBlocks as Mappable>::Key,
-    ) -> Result<Option<Cow<<FuelBlocks as Mappable>::OwnedValue>>, Self::Error> {
+    ) -> Result<Option<Cow<'_, <FuelBlocks as Mappable>::OwnedValue>>, Self::Error> {
         self.data.storage::<FuelBlocks>().get(key)
     }
 

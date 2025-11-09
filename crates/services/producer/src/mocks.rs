@@ -83,6 +83,7 @@ impl TxPool for MockTxPool {
 pub struct MockExecutor(pub MockDb);
 
 #[derive(Debug)]
+#[allow(dead_code)]
 struct DatabaseTransaction {
     database: MockDb,
 }
@@ -212,7 +213,10 @@ impl AtomicView for MockDb {
 }
 
 impl BlockProducerDatabase for MockDb {
-    fn get_block(&self, height: &BlockHeight) -> StorageResult<Cow<CompressedBlock>> {
+    fn get_block(
+        &self,
+        height: &BlockHeight,
+    ) -> StorageResult<Cow<'_, CompressedBlock>> {
         let blocks = self.blocks.lock().unwrap();
         blocks
             .get(height)
